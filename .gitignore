@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+airflow/logs/
+airflow/plugins/
+*.log
+.env
+__pycache__/
+*.pyc

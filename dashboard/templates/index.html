@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Weather Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Kafka · PostgreSQL · Airflow Pipeline</p>
+        <h1>India Weather Dashboard</h1>
+      </div>
+      <div class="topbar-actions">
+        <div class="updated-pill" id="last-updated-pill">
+          <span class="dot" id="status-dot"></span>
+          <span id="last-updated-text">Loading data...</span>
+        </div>
+        <button id="refresh-btn" class="refresh-btn" type="button">
+          <span class="btn-spinner" id="btn-spinner" aria-hidden="true"></span>
+          <span id="refresh-label">Refresh</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="error-banner" class="alert-error hidden" role="alert">
+      <strong>Unable to load weather data.</strong>
+      <span id="error-message">Please check that PostgreSQL is running and try again.</span>
+    </div>
+
+    <div id="loading-bar" class="loading-bar hidden" aria-live="polite">
+      <div class="spinner"></div>
+      <span>Fetching latest weather readings from PostgreSQL...</span>
+    </div>
+
+    <section aria-labelledby="cities-heading">
+      <div class="section-header">
+        <h2 id="cities-heading">Current Conditions &amp; Daily Averages</h2>
+        <span class="section-sub" id="avg-updated-text"></span>
+      </div>
+      <div id="city-grid" class="city-grid"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="chart-heading">
+      <div class="section-header chart-header">
+        <div>
+          <h2 id="chart-heading">City-Wise Comparison</h2>
+          <p class="section-sub">Latest reading vs. Airflow daily average</p>
+        </div>
+        <div class="metric-tabs" role="tablist" aria-label="Comparison metric">
+          <button class="tab-btn active" type="button" data-metric="temperature">Temperature (°C)</button>
+          <button class="tab-btn" type="button" data-metric="humidity">Humidity (%)</button>
+          <button class="tab-btn" type="button" data-metric="wind">Wind Speed (m/s)</button>
+        </div>
+      </div>
+      <div class="chart-legend">
+        <span><i class="swatch swatch-current"></i>Current Reading</span>
+        <span><i class="swatch swatch-avg"></i>Daily Average</span>
+      </div>
+      <div id="chart-container" class="chart-container"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="averages-heading">
+      <div class="section-header">
+        <h2 id="averages-heading">Daily City Averages</h2>
+        <span class="section-sub">From <code>daily_weather_averages</code></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>City</th>
+              <th>Date</th>
+              <th>Avg Temp (°C)</th>
+              <th>Min / Max (°C)</th>
+              <th>Avg Humidity (%)</th>
+              <th>Avg Wind (m/s)</th>
+              <th>Readings</th>
+              <th>Calculated At</th>
+            </tr>
+          </thead>
+          <tbody id="averages-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="readings-heading">
+      <div class="section-header">
+        <h2 id="readings-heading">Recent Weather Readings</h2>
+        <span class="section-sub">Latest records from <code>weather_readings</code></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>City</th>
+              <th>Temp (°C)</th>
+              <th>Humidity (%)</th>
+              <th>Wind (m/s)</th>
+              <th>Condition</th>
+              <th>Recorded At</th>
+            </tr>
+          </thead>
+          <tbody id="readings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
